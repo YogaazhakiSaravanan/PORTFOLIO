@@ -1,95 +1,124 @@
 import React, { useState } from 'react';
-import { FiGithub, FiFolder } from 'react-icons/fi';
+import { FiGithub } from 'react-icons/fi';
 import { projects } from '../data/portfolioData';
 import './Projects.css';
 
-const categories = ['All', 'AI & GenAI', 'Full-Stack', 'Computer Vision'];
+const categoryMap = {
+  'VideoCtrl-F': 'GenAI & LLM',
+  CodeMate: 'GenAI & LLM',
+  'HealthLens AI': 'GenAI & LLM',
+  JobShield: 'ML & vision',
+  'Smart Hostel Anomaly Detection': 'ML & vision',
+  'Job Seeker Web App': 'Full-stack',
+};
+
+const filterOptions = ['All', 'GenAI & LLM', 'ML & vision', 'Full-stack'];
 
 export default function Projects() {
-  const [activeCategory, setActiveCategory] = useState('All');
+  const [filter, setFilter] = useState('All');
 
-  const filteredProjects =
-    activeCategory === 'All'
-      ? projects
-      : projects.filter((p) => p.category === activeCategory);
+  const visibleProjects = projects.filter(
+    (p) => filter === 'All' || categoryMap[p.title] === filter
+  );
 
   return (
-    <section id="projects" className="projects-section">
-      <div className="container">
-        <div className="projects-header-row reveal">
-          <div className="section-header" style={{ marginBottom: 0 }}>
-            <span className="section-eyebrow">03 / Featured Work</span>
-            <h2 className="section-title">Projects</h2>
-          </div>
+    <section id="projects">
+      <h2>Projects</h2>
+      <div className="filters">
+        {filterOptions.map((opt) => (
+          <button
+            key={opt}
+            type="button"
+            aria-pressed={filter === opt}
+            onClick={() => setFilter(opt)}
+          >
+            {opt}
+          </button>
+        ))}
+      </div>
 
-          <div className="project-filters" role="tablist" aria-label="Filter projects by category">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                role="tab"
-                aria-selected={activeCategory === cat}
-                className={`filter-btn ${activeCategory === cat ? 'active' : ''}`}
-                onClick={() => setActiveCategory(cat)}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="projects-grid">
-          {filteredProjects.map((project, index) => (
-            <article
-              key={project.id}
-              className={`project-card glass-card ${index === 0 && activeCategory === 'All' ? 'project-card--featured' : ''}`}
-            >
-              <div className="project-card-top">
-                <div className="project-top-left">
-                  <div className="project-icon">
-                    <FiFolder size={20} />
-                  </div>
-                  <span className="project-index">0{index + 1}</span>
-                  {index === 0 && activeCategory === 'All' && (
-                    <span className="featured-pill">Featured</span>
-                  )}
-                </div>
-                <div className="project-meta">
-                  <span className="project-period">{project.period}</span>
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="project-link"
-                      aria-label={`${project.title} GitHub`}
-                      title="View on GitHub"
+      <div>
+        {visibleProjects.map((p, i) => (
+          <details key={p.id} open={i === 0}>
+            <summary>
+              <strong>{p.title}</strong>
+              <span>{p.period}</span>
+              <em>{p.subtitle}</em>
+            </summary>
+            <div className="body">
+              <p>{p.description}</p>
+              {p.title === 'VideoCtrl-F' && (
+                <div className="diagram">
+                  <svg
+                    viewBox="0 0 640 150"
+                    role="img"
+                    aria-label="VideoCtrl-F pipeline: video frames are sampled, embedded with SigLIP-2, stored in a PostgreSQL HNSW index, and a text query is embedded into the same space to return ranked moments"
+                  >
+                    <defs>
+                      <marker
+                        id="ar"
+                        viewBox="0 0 8 8"
+                        refX="7"
+                        refY="4"
+                        markerWidth="7"
+                        markerHeight="7"
+                        orient="auto"
+                      >
+                        <path d="M0 0L8 4L0 8z" fill="var(--acc)" />
+                      </marker>
+                    </defs>
+                    <g
+                      fontFamily="IBM Plex Sans,sans-serif"
+                      fontSize="13"
+                      fill="var(--fg)"
+                      textAnchor="middle"
                     >
-                      <FiGithub size={18} />
-                    </a>
-                  )}
+                      <g stroke="var(--line)" fill="var(--card)">
+                        <rect x="2" y="14" width="136" height="46" rx="8" />
+                        <rect x="170" y="14" width="136" height="46" rx="8" />
+                        <rect x="338" y="14" width="136" height="46" rx="8" />
+                        <rect x="502" y="14" width="136" height="46" rx="8" />
+                      </g>
+                      <g stroke="var(--acc)" strokeWidth="1.6" markerEnd="url(#ar)">
+                        <path d="M138 37H168" />
+                        <path d="M306 37H336" />
+                        <path d="M474 37H500" />
+                        <path d="M238 100V62" fill="none" />
+                        <path d="M300 116H406V62" fill="none" />
+                      </g>
+                      <text x="70" y="42" stroke="none">Adaptive sampling</text>
+                      <text x="238" y="42">SigLIP-2 embeddings</text>
+                      <text x="406" y="42">Postgres + HNSW</text>
+                      <text x="570" y="42">Ranked moments</text>
+                      <rect x="150" y="100" width="150" height="32" rx="16" fill="var(--hi)" />
+                      <text x="225" y="121">“red door opening”</text>
+                      <text x="320" y="146" fill="var(--mut)" fontSize="12">
+                        Frames and queries share one embedding space
+                      </text>
+                    </g>
+                  </svg>
                 </div>
-              </div>
-
-              <h3 className="project-title">{project.title}</h3>
-              <p className="project-subtitle">{project.subtitle}</p>
-              <p className="project-desc">{project.description}</p>
-
-              <ul className="project-highlights">
-                {project.highlights.map((item, i) => (
-                  <li key={i}>{item}</li>
-                ))}
-              </ul>
-
-              <div className="project-tech">
-                {project.tech.map((t) => (
-                  <span key={t} className="tech-tag">
-                    {t}
-                  </span>
+              )}
+              <div className="tags">
+                {p.tech.map((t) => (
+                  <span key={t}>{t}</span>
                 ))}
               </div>
-            </article>
-          ))}
-        </div>
+              {p.github && (
+                <a
+                  className="gh"
+                  href={p.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${p.title} on GitHub`}
+                  title="View on GitHub"
+                >
+                  <FiGithub />
+                </a>
+              )}
+            </div>
+          </details>
+        ))}
       </div>
     </section>
   );
