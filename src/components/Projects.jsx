@@ -1,77 +1,96 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { FiGithub, FiFolder } from 'react-icons/fi';
+import { projects } from '../data/portfolioData';
 import './Projects.css';
 
-const Projects = () => {
-  const projectList = [
-    {
-      title: 'CodeMate – AI-Powered Codebase Onboarding Agent',
-      date: 'Jun 2026 – Aug 2026',
-      tags: ['Python', 'Gemini', 'RAG', 'ChromaDB'],
-      desc: 'Built an AI codebase assistant using Python, Gemini, RAG, and ChromaDB for intelligent code search, semantic retrieval, and developer onboarding.',
-      github: 'https://github.com/YOGAAZHAKI/CodeMate.git'
-    },
-    {
-      title: 'HealthLens AI – AI-Powered Medical Report Intelligence Platform',
-      date: 'May 2026 – Jul 2026',
-      tags: ['Python', 'FastAPI', 'OCR', 'LLMs'],
-      desc: 'Developed an AI medical report analysis platform using Python, FastAPI, OCR, and LLMs for report extraction, summaries, and health trend analysis.',
-      github: 'https://github.com/Vikiviki006/Kartiline---HealthLens-AI.git'
-    },
-    {
-      title: 'JobShield – AI-Based Fake Job Posting Detector',
-      date: 'Mar 2026 – Apr 2026',
-      tags: ['NLP', 'FastAPI', 'React', 'ML'],
-      desc: 'Developed an NLP and Machine Learning system with FastAPI and Chrome Extension for real-time fraudulent job detection and risk analysis.',
-      github: 'https://github.com/YOGAAZHAKI/Jobshield.git'
-    },
-    {
-      title: 'Job Seeker Web Application',
-      date: 'Jan 2026 – Feb 2026',
-      tags: ['MERN', 'REST API', 'Full Stack'],
-      desc: 'Built a MERN-based job portal with JWT authentication, resume-based NLP skill extraction, and Jooble API-driven recommendations.',
-      github: 'https://github.com/YOGAAZHAKI/jobSeeker.git'
-    },
-    {
-      title: 'AI-Based Smart Hostel Anomaly Detection System',
-      date: 'Dec 2025 – Jan 2026',
-      tags: ['Computer Vision', 'AI', 'Python'],
-      desc: 'Built a computer vision anomaly detection system using Python and OpenCV with automated evidence capture and alert generation.',
-      github: 'https://github.com/YOGAAZHAKI/smart-hostel-anomaly-detection'
-    }
-  ];
+const categories = ['All', 'AI & GenAI', 'Full-Stack', 'Computer Vision'];
+
+export default function Projects() {
+  const [activeCategory, setActiveCategory] = useState('All');
+
+  const filteredProjects =
+    activeCategory === 'All'
+      ? projects
+      : projects.filter((p) => p.category === activeCategory);
 
   return (
     <section id="projects" className="projects-section">
       <div className="container">
-        <h2 className="section-title">03. Selected Works</h2>
+        <div className="projects-header-row reveal">
+          <div className="section-header" style={{ marginBottom: 0 }}>
+            <span className="section-eyebrow">03 / Featured Work</span>
+            <h2 className="section-title">Projects</h2>
+          </div>
 
-        <div className="projects-staggered">
-          {projectList.map((project, idx) => (
-            <div className={`project-card ${idx % 2 === 0 ? 'card-left' : 'card-right'}`} key={idx}>
-              <div className="project-content">
-                <span className="project-date">{project.date}</span>
-                <h3 className="project-title">{project.title}</h3>
+          <div className="project-filters" role="tablist" aria-label="Filter projects by category">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                role="tab"
+                aria-selected={activeCategory === cat}
+                className={`filter-btn ${activeCategory === cat ? 'active' : ''}`}
+                onClick={() => setActiveCategory(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
 
-                <p className="project-desc">{project.desc}</p>
-
-                <div className="project-tags">
-                  {project.tags.map((tag, tagIdx) => (
-                    <span key={tagIdx} className="project-tag">#{tag}</span>
-                  ))}
+        <div className="projects-grid">
+          {filteredProjects.map((project, index) => (
+            <article
+              key={project.id}
+              className={`project-card glass-card ${index === 0 && activeCategory === 'All' ? 'project-card--featured' : ''}`}
+            >
+              <div className="project-card-top">
+                <div className="project-top-left">
+                  <div className="project-icon">
+                    <FiFolder size={20} />
+                  </div>
+                  <span className="project-index">0{index + 1}</span>
+                  {index === 0 && activeCategory === 'All' && (
+                    <span className="featured-pill">Featured</span>
+                  )}
+                </div>
+                <div className="project-meta">
+                  <span className="project-period">{project.period}</span>
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link"
+                      aria-label={`${project.title} GitHub`}
+                      title="View on GitHub"
+                    >
+                      <FiGithub size={18} />
+                    </a>
+                  )}
                 </div>
               </div>
 
-              <a href={project.github} className="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub Link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                </svg>
-              </a>
-            </div>
+              <h3 className="project-title">{project.title}</h3>
+              <p className="project-subtitle">{project.subtitle}</p>
+              <p className="project-desc">{project.description}</p>
+
+              <ul className="project-highlights">
+                {project.highlights.map((item, i) => (
+                  <li key={i}>{item}</li>
+                ))}
+              </ul>
+
+              <div className="project-tech">
+                {project.tech.map((t) => (
+                  <span key={t} className="tech-tag">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </article>
           ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default Projects;
+}

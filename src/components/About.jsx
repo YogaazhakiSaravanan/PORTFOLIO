@@ -1,125 +1,67 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { FiBookOpen, FiAward, FiMapPin } from 'react-icons/fi';
+import { education, publications, profile } from '../data/portfolioData';
 import './About.css';
 
-const About = () => {
-  const learningTopics = [
-    'Generative AI',
-    'Computer Vision',
-    'NLP',
-    'CrewAI'
-  ];
-
-  const [topicIndex, setTopicIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTopicIndex((prev) => (prev + 1) % learningTopics.length);
-    }, 3000);
-
-    return () => clearInterval(interval);
-  }, []);
-
+export default function About() {
   return (
     <section id="about" className="about-section">
       <div className="container">
-        <h2 className="section-title">01. About Me</h2>
+        <div className="section-header reveal">
+          <span className="section-eyebrow">01 / Background</span>
+          <h2 className="section-title">About &amp; Education</h2>
+        </div>
 
         <div className="about-grid">
-          <div className="about-content">
-            <p className="about-bio">
-              I am an AI & ML undergraduate at KPR Institute of Engineering
-              and Technology with strong interests in Generative AI,
-              Full Stack Development, NLP, and Computer Vision.
-              I enjoy building intelligent software systems that combine
-              scalable engineering with practical AI applications.
-            </p>
-
-            <p className="about-bio">
-              My experience includes developing full-stack applications,
-              machine learning systems, and AI-powered solutions using
-              modern technologies such as React, FastAPI, Python, and LLM-based workflows.
-              I recently completed a Software Development Internship at Payoda Technologies, working on backend APIs and agentic AI systems.
-            </p>
-
-            <div className="about-stats">
-              <div className="stat-card">
-                <span className="stat-label">Education</span>
-
-                <span className="stat-value">
-                  B.E. CSE (AI & ML)
-                </span>
-
-                <span className="stat-desc">
-                  KPR Institute of Engineering and Technology
-                </span>
-
-                <span className="stat-desc">
-                  2023 – 2027
-                </span>
-              </div>
-
-              <div className="stat-card">
-                <span className="stat-label">CGPA</span>
-
-                <span className="stat-value highlight">
-                  9.03
-                </span>
-
-                <span className="stat-desc">
-                  Honors in Full Stack Development
-                </span>
-
-                <span className="stat-desc highlight">
-                  Honors CGPA: 9.4
-                </span>
-              </div>
+          <div className="about-bio glass-card reveal">
+            <div className="about-location">
+              <FiMapPin size={15} />
+              <span>{profile.location}</span>
             </div>
-
-            <div className="learning-tag">
-              <span className="learning-label">
-                Currently Exploring:
-              </span>
-
-              <span
-                className="learning-topic animate-slide-up"
-                key={topicIndex}
-              >
-                {learningTopics[topicIndex]}
-              </span>
-            </div>
+            <h3>Building Intelligent Systems &amp; Scalable Backends</h3>
+            <p>
+              I am a final-year B.E. Computer Science and Engineering (AI &amp; ML) student at KPR Institute of
+              Engineering and Technology, pursuing Honors in Full Stack Development. My focus lies at the
+              intersection of Generative AI, Retrieval-Augmented Generation (RAG), and production-ready FastAPI
+              backends.
+            </p>
+            <p>
+              From multi-agent CrewAI workflows and OCR medical intelligence platforms to real-time computer vision
+              and Chrome extensions, I enjoy turning complex AI research into practical, user-centric software.
+            </p>
           </div>
 
-          <div className="about-visual">
-            <div className="code-snippet-card">
-              <div className="window-header">
-                <span className="dot dot-r"></span>
-                <span className="dot dot-y"></span>
-                <span className="dot dot-g"></span>
+          <div className="about-education reveal">
+            {education.map((edu, idx) => (
+              <div key={idx} className="edu-card glass-card">
+                <div className="edu-header">
+                  <span className="edu-period">{edu.period}</span>
+                  <span className="edu-score">{edu.score}</span>
+                </div>
+                <h4>{edu.institution}</h4>
+                <p className="edu-degree">{edu.degree}</p>
+                {edu.extra && (
+                  <div className="edu-extra">
+                    <FiAward size={14} />
+                    <span>{edu.extra}</span>
+                  </div>
+                )}
               </div>
+            ))}
 
-              <pre className="code-content">
-                <code>
-                  {`const developer = {
-  name: "Yogaazhaki S",
-  role: "AI/ML Developer",
-  skills: [
-    "Generative AI",
-    "Full Stack",
-    "NLP",
-    "Computer Vision"
-  ],
-  internship: "Payoda Technologies"
-};`}
-                </code>
-              </pre>
-            </div>
-
-            <div className="decorative-shape"></div>
+            {publications.map((pub, idx) => (
+              <div key={idx} className="pub-card glass-card">
+                <div className="pub-badge">
+                  <FiBookOpen size={14} />
+                  <span>Publication · {pub.publisher} · {pub.date}</span>
+                </div>
+                <h4>{pub.title}</h4>
+                <p>{pub.book}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default About;
+}

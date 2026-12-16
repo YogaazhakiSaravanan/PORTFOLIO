@@ -1,79 +1,40 @@
-.skills-container {
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
-  max-width: 900px;
-}
-
-.skill-group {
-  display: flex;
-  flex-direction: column;
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 1.5rem;
 }
 
-.group-title {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  color: var(--accent-secondary);
-  display: inline-block;
-  align-self: flex-start;
-  position: relative;
+.skill-card {
+  padding: 1.75rem;
 }
 
-.scribble-underline {
-  position: relative;
-  z-index: 1;
+.skill-card-title {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin-bottom: 1.15rem;
+  letter-spacing: 0.01em;
 }
 
-.scribble-underline::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 8px;
-  background-color: rgba(245, 166, 35, 0.2);
-  z-index: -1;
-  transform: rotate(-1deg);
-  border-radius: 4px;
-}
-
-.chips-wrapper {
+.skill-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.55rem;
 }
 
-.skill-chip {
-  background-color: var(--card-bg);
+.skill-pill {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: 8px;
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
   color: var(--text-main);
-  padding: 0.6rem 1.2rem;
-  border-radius: 4px;
-  font-size: 1rem;
-  border: 1px solid var(--border-color);
-  box-shadow: 2px 3px 0 rgba(245, 166, 35, 0.1);
-  transition: all 0.3s ease;
-  user-select: none;
-  border-bottom-right-radius: 12px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.skill-chip:hover {
-  transform: translateY(-3px) scale(1.05) !important;
+.skill-pill:hover {
+  transform: translateY(-2px);
   border-color: var(--accent-primary);
-  box-shadow: 4px 6px 0 rgba(245, 166, 35, 0.2);
-  color: var(--accent-primary);
-  z-index: 2;
-}
-
-@media (min-width: 768px) {
-  .skill-group {
-    flex-direction: row;
-    align-items: center;
-  }
-  
-  .group-title {
-    width: 150px;
-    flex-shrink: 0;
-    margin: 0;
-  }
 }

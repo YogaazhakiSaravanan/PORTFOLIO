@@ -1,84 +1,96 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
+import { FiSun, FiMoon, FiMenu, FiX, FiDownload } from 'react-icons/fi';
+import { profile } from '../data/portfolioData';
 import './Navbar.css';
 
-const Navbar = () => {
+const navLinks = [
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'certifications', label: 'Credentials' },
+  { id: 'contact', label: 'Contact' },
+];
+
+export default function Navbar({ theme, toggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 30);
 
-      // Scroll progress bar
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressBar = document.getElementById('scroll-progress');
-      if (progressBar) progressBar.style.width = scrolled + '%';
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? (scrollY / docHeight) * 100 : 0);
 
-      // Active section highlight
-      const sections = ['hero', 'about', 'skills', 'projects', 'experience', 'certifications', 'contact'];
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 150 && rect.bottom >= 150) {
-            setActiveSection(section);
-            break;
-          }
+      const sections = navLinks.map((l) => document.getElementById(l.id)).filter(Boolean);
+      let current = '';
+      for (const sec of sections) {
+        if (scrollY >= sec.offsetTop - 160) {
+          current = sec.id;
         }
       }
+      setActiveSection(current);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'About', id: 'about' },
-    { name: 'Skills', id: 'skills' },
-    { name: 'Projects', id: 'projects' },
-    { name: 'Experience', id: 'experience' },
-    { name: 'Certifications', id: 'certifications' },
-    { name: 'Contact', id: 'contact' }
-  ];
-
-  const scrollTo = (id) => {
-    setMenuOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
-    <>
-      <div id="scroll-progress"></div>
-      <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-        <div className="container nav-container">
-          <div className="logo" onClick={() => scrollTo('hero')}>
-            Yogaazhaki<span>.</span>
-          </div>
-          
-          <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
-            {navLinks.map(link => (
-              <button 
-                key={link.id} 
-                onClick={() => scrollTo(link.id)}
-                className={activeSection === link.id ? 'active' : ''}
-              >
-                {link.name}
-              </button>
-            ))}
-          </div>
+    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
+      <div className="scroll-progress" style={{ width: `${scrollProgress}%` }} />
+      <div className="container navbar-inner">
+        <a href="#hero" className="navbar-brand">
+          <span className="brand-dot" />
+          <span>{profile.name}</span>
+        </a>
 
-          <div className="hamburger" onClick={() => setMenuOpen(!menuOpen)}>
-            <div className={`line ${menuOpen ? 'line1' : ''}`}></div>
-            <div className={`line ${menuOpen ? 'line2' : ''}`}></div>
-            <div className={`line ${menuOpen ? 'line3' : ''}`}></div>
-          </div>
+        <nav className={`navbar-links ${menuOpen ? 'open' : ''}`}>
+          {navLinks.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              className={`nav-link ${activeSection === link.id ? 'active' : ''}`}
+              onClick={() => setMenuOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-resume-btn"
+            onClick={() => setMenuOpen(false)}
+          >
+            <FiDownload size={14} />
+            <span>Resume</span>
+          </a>
+        </nav>
+
+        <div className="navbar-actions">
+          <button
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          >
+            {theme === 'dark' ? <FiSun size={18} /> : <FiMoon size={18} />}
+          </button>
+
+          <button
+            className="menu-toggle"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+          >
+            {menuOpen ? <FiX size={22} /> : <FiMenu size={22} />}
+          </button>
         </div>
-      </nav>
-    </>
+      </div>
+    </header>
   );
-};
-
-export default Navbar;
+}

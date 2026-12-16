@@ -1,51 +1,36 @@
 import React from 'react';
+import { FiBriefcase } from 'react-icons/fi';
+import { experiences } from '../data/portfolioData';
 import './Experience.css';
 
-const Experience = () => {
-  const items = [
-    {
-      type: 'Internship',
-      title: 'Software Development Intern',
-      place: 'Payoda Technologies',
-      date: 'Feb 2026 – Jul 2026',
-      desc: 'Developed Python-based backend services and RESTful APIs using FastAPI. Built Generative AI features using LLMs, prompt engineering, and multi-agent workflows with CrewAI.'
-    },
-    {
-      type: 'Internship',
-      title: 'Java Associate Intern',
-      place: 'Silicon Software Services, Madurai',
-      date: 'Dec 2024 – Jan 2025',
-      desc: 'Worked with Spring Boot, REST APIs, Postman, MySQL, and Agile development workflows.'
-    },
-    {
-      type: 'Publication',
-      title: 'Generative AI for Personalized Energy Consumption Behavior Analysis',
-      place: 'IGI Global – Enhancing Renewable Energy Systems with Generative AI',
-      date: 'Dec 2025',
-      desc: 'Applied generative AI techniques to model personalized energy consumption patterns for renewable energy optimization.'
-    }
-  ];
-
+export default function Experience() {
   return (
     <section id="experience" className="experience-section">
       <div className="container">
-        <h2 className="section-title">04. Experience & Publications</h2>
+        <div className="section-header reveal">
+          <span className="section-eyebrow">04 / Industry</span>
+          <h2 className="section-title">Experience</h2>
+        </div>
 
         <div className="timeline">
-          {items.map((item, idx) => (
-            <div className="timeline-item" key={idx}>
-              <div className="timeline-dot"></div>
-
-              <div className="timeline-content">
-                <span className="item-date">{item.date}</span>
-
-                <span className="item-type">{item.type}</span>
-
-                <h3 className="item-title">{item.title}</h3>
-
-                <p className="item-place">{item.place}</p>
-
-                <p className="item-desc">{item.desc}</p>
+          {experiences.map((exp, idx) => (
+            <div key={idx} className="timeline-item reveal">
+              <div className="timeline-marker">
+                <FiBriefcase size={16} />
+              </div>
+              <div className="timeline-content glass-card">
+                <div className="timeline-top">
+                  <div>
+                    <h3 className="exp-role">{exp.role}</h3>
+                    <p className="exp-company">{exp.company}</p>
+                  </div>
+                  <span className="exp-period">{exp.period}</span>
+                </div>
+                <ul className="exp-bullets">
+                  {exp.bullets.map((b, i) => (
+                    <li key={i}>{b}</li>
+                  ))}
+                </ul>
               </div>
             </div>
           ))}
@@ -53,6 +38,4 @@ const Experience = () => {
       </div>
     </section>
   );
-};
-
-export default Experience;
+}

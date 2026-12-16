@@ -1,106 +1,89 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { FiMail, FiPhone, FiCopy, FiCheck, FiGithub, FiLinkedin, FiDownload } from 'react-icons/fi';
+import { SiLeetcode, SiHackerrank } from 'react-icons/si';
+import { profile } from '../data/portfolioData';
 import './Contact.css';
 
-const Contact = () => {
+export default function Contact() {
+  const [copiedField, setCopiedField] = useState(null);
+
+  const handleCopy = (text, field) => {
+    navigator.clipboard.writeText(text);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 2000);
+  };
+
   return (
     <section id="contact" className="contact-section">
       <div className="container">
-        <h2 className="section-title">06. Get In Touch</h2>
+        <div className="contact-card glass-card reveal">
+          <span className="section-eyebrow">06 / Get In Touch</span>
+          <h2 className="section-title">Let&apos;s Build Something Intelligent</h2>
+          <p className="contact-subtitle">
+            I&apos;m actively looking for AI/ML Engineer, GenAI Developer, and Full-Stack Software Development
+            opportunities. Feel free to reach out!
+          </p>
 
-        <div className="contact-grid">
-          <div className="contact-info">
-            <h3 className="contact-heading">Let's Connect</h3>
-
-            <p className="contact-note">
-              I’m open to internships, collaborations, and opportunities in
-              AI, Machine Learning, Full Stack Development, and Generative AI.
-              Feel free to reach out for projects, discussions, or networking.
-            </p>
-
-            <div className="contact-details">
-              <a href="mailto:yogaazhaki@gmail.com" className="contact-item">
-                yogaazhaki@gmail.com
-              </a>
-
-              <a href="tel:+919361030696" className="contact-item">
-                +91 93610 30696
-              </a>
+          <div className="contact-methods">
+            <div className="contact-item">
+              <div className="contact-item-info">
+                <FiMail className="contact-icon" size={18} />
+                <a href={`mailto:${profile.email}`}>{profile.email}</a>
+              </div>
+              <button
+                className="copy-btn"
+                onClick={() => handleCopy(profile.email, 'email')}
+                aria-label="Copy email address"
+              >
+                {copiedField === 'email' ? <FiCheck size={15} /> : <FiCopy size={15} />}
+                <span>{copiedField === 'email' ? 'Copied' : 'Copy'}</span>
+              </button>
             </div>
 
-            <div className="social-links">
-              <a
-                href="https://www.linkedin.com/in/yogaazhaki-saravanan-54364528b/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-icon"
+            <div className="contact-item">
+              <div className="contact-item-info">
+                <FiPhone className="contact-icon" size={18} />
+                <a href={`tel:${profile.phone.replace(/\s+/g, '')}`}>{profile.phone}</a>
+              </div>
+              <button
+                className="copy-btn"
+                onClick={() => handleCopy(profile.phone, 'phone')}
+                aria-label="Copy phone number"
               >
-                LinkedIn
-              </a>
-
-              <a
-                href="https://github.com/YOGAAZHAKI"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-icon"
-              >
-                GitHub
-              </a>
-
-              <a
-                href="https://leetcode.com/u/yogaazhakiS/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-icon"
-              >
-                LeetCode
-              </a>
-
-              <a
-                href="https://www.hackerrank.com/profile/yogaazhaki"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-icon"
-              >
-                HackerRank
-              </a>
+                {copiedField === 'phone' ? <FiCheck size={15} /> : <FiCopy size={15} />}
+                <span>{copiedField === 'phone' ? 'Copied' : 'Copy'}</span>
+              </button>
             </div>
           </div>
 
-          <div className="contact-form-container">
-            <form
-              className="contact-form"
-              onSubmit={(e) => e.preventDefault()}
-            >
-              <div className="form-group">
-                <input type="text" id="name" required />
-                <label htmlFor="name">Your Name</label>
-              </div>
-
-              <div className="form-group">
-                <input type="email" id="email" required />
-                <label htmlFor="email">Your Email</label>
-              </div>
-
-              <div className="form-group">
-                <textarea id="message" rows="5" required></textarea>
-                <label htmlFor="message">Your Message</label>
-              </div>
-
-              <button type="submit" className="btn-primary form-submit">
-                Send Message
-              </button>
-            </form>
+          <div className="contact-footer-links">
+            <a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer" className="social-pill">
+              <FiLinkedin size={16} />
+              <span>LinkedIn</span>
+            </a>
+            <a href={profile.socials.github} target="_blank" rel="noopener noreferrer" className="social-pill">
+              <FiGithub size={16} />
+              <span>GitHub</span>
+            </a>
+            <a href={profile.socials.leetcode} target="_blank" rel="noopener noreferrer" className="social-pill">
+              <SiLeetcode size={16} />
+              <span>LeetCode</span>
+            </a>
+            <a href={profile.socials.hackerrank} target="_blank" rel="noopener noreferrer" className="social-pill">
+              <SiHackerrank size={16} />
+              <span>HackerRank</span>
+            </a>
+            <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="social-pill social-pill--accent">
+              <FiDownload size={16} />
+              <span>Resume PDF</span>
+            </a>
           </div>
         </div>
-      </div>
 
-      <footer className="footer">
-        <p className="copyright">
-          © 2026 Yogaazhaki S. Built with React & Vite.
-        </p>
-      </footer>
+        <footer className="site-footer">
+          <p>&copy; {new Date().getFullYear()} {profile.name}. Built with React &amp; Vite.</p>
+        </footer>
+      </div>
     </section>
   );
-};
-
-export default Contact;
+}
