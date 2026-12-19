@@ -1,13 +1,13 @@
-import React from 'react';
+﻿import React from 'react';
 import { experiences } from '../data/portfolioData';
 
 export default function Experience() {
   return (
     <section id="work">
-      <h2>Experience</h2>
+      <small>Industry internships</small><h2>Experience</h2>
       <div>
         {experiences.map((exp) => (
-          <div key={exp.id} className="row">
+          <div id={exp.id} key={exp.id} className="row">
             <div className="when">{exp.period}</div>
             <div>
               <h3>{exp.role}</h3>

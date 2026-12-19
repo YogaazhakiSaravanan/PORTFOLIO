@@ -57,7 +57,7 @@ export const projects = [
     description:
       'Find moments inside a video from a natural-language query. Adaptive frame sampling and SigLIP-2 embeddings feed PostgreSQL vector search with HNSW indexing.',
     tech: ['Python', 'SigLIP-2', 'PostgreSQL', 'HNSW'],
-    github: 'https://github.com/YOGAAZHAKI',
+    github: 'https://github.com/YOGAAZHAKI/VIDEOCTRL-F',
   },
   {
     id: 'codemate',
@@ -67,7 +67,7 @@ export const projects = [
     description:
       'Chat with a codebase. It chunks Python by AST and JavaScript by brace matching, adds git history, and uses Gemini to normalize code-mixed comments (Hinglish, Tanglish) into English before embedding them in ChromaDB. Answers cite files, line ranges and commits, and warn about dependents before you change a function.',
     tech: ['Python', 'Gemini', 'RAG', 'ChromaDB', 'FastAPI', 'React'],
-    github: 'https://github.com/YOGAAZHAKI',
+    github: 'https://github.com/YOGAAZHAKI/CodeMate',
   },
   {
     id: 'healthlens',
@@ -87,7 +87,7 @@ export const projects = [
     description:
       'Scores job postings for fraud risk. A rule-based NLP engine (60%) and a TF-IDF Logistic Regression model trained on 18,000+ postings (40%) produce a risk score, warning flags and trust signals. FastAPI backend, React dashboard, and a Chrome extension that works on LinkedIn, Indeed, Naukri and more.',
     tech: ['NLP', 'Scikit-learn', 'FastAPI', 'React', 'Chrome MV3'],
-    github: 'https://github.com/YOGAAZHAKI',
+    github: 'https://github.com/YOGAAZHAKI/Jobshield',
   },
   {
     id: 'job-seeker',
@@ -97,7 +97,7 @@ export const projects = [
     description:
       'Upload a resume and the app extracts and normalizes your skills, queries the Jooble job API with them, and shows matching openings on a dashboard. Built with React, TypeScript, Tailwind, Vite and ShadCN UI, with Supabase for backend services.',
     tech: ['React', 'TypeScript', 'Tailwind', 'Supabase', 'Jooble API'],
-    github: 'https://github.com/YOGAAZHAKI',
+    github: 'https://github.com/YOGAAZHAKI/jobSeeker',
   },
   {
     id: 'hostel-anomaly',
@@ -107,7 +107,7 @@ export const projects = [
     description:
       'Detects fighting and burglary from webcam, video and images using a ResNet50 classifier with CLIP zero-shot embeddings. Cleaning mislabeled training data with CLIP raised validation accuracy from 48% to 89.17%. Includes a Streamlit web app, a Tkinter desktop app, and email alerts with a screenshot above 70% confidence.',
     tech: ['PyTorch', 'CLIP', 'OpenCV', 'Streamlit'],
-    github: 'https://github.com/YOGAAZHAKI',
+    github: 'https://github.com/YOGAAZHAKI/smart-hostel-anomaly-detection',
   },
 ];
 

@@ -1,125 +1,72 @@
-import React, { useState } from 'react';
-import { FiGithub } from 'react-icons/fi';
-import { projects } from '../data/portfolioData';
-import './Projects.css';
+import {useState} from 'react'
+import {FiGithub,FiSearch} from 'react-icons/fi'
+import {projects} from '../data/portfolioData'
+import './Projects.css'
 
-const categoryMap = {
-  'VideoCtrl-F': 'GenAI & LLM',
-  CodeMate: 'GenAI & LLM',
-  'HealthLens AI': 'GenAI & LLM',
-  JobShield: 'ML & vision',
-  'Smart Hostel Anomaly Detection': 'ML & vision',
-  'Job Seeker Web App': 'Full-stack',
-};
+const frames=['Red door','Blue window','Green tree']
+function Film(){
+  const [frame,select]=useState(0)
+  return <div className="preview film">
+    <small>Sample video search</small>
+    <div className="frames">{frames.map((name,i)=>
+      <svg viewBox="0 0 90 80" key={name} className={frame===i?'selected':''} aria-hidden="true">
+        <rect width="90" height="80" fill="#c7e1ff"/>
+        <path d="M0 54L68 39L90 45V80H0Z" fill="#8bab96"/>
+        {i===2?<><path stroke="#815036" strokeWidth="6" d="M45 32v35"/><circle cx="45" cy="30" r="23" fill="#197250"/></>:
+        <><path fill="#ffdcac" d="M8 24L57 5L90 20V68H8Z"/>
+        {i===0?<><rect x="31" y="25" width="26" height="43" fill="#de4137"/><circle cx="51" cy="48" r="2" fill="white"/></>:
+        <path d="M30 28h33v26H30zM46 28v26M30 41h33" fill="#3571e2" stroke="white" strokeWidth="3"/>}</>}
+        <text x="6" y="76" fontSize="9" fill="white">00:{[12,24,36][i]}</text>
+      </svg>)}</div>
+    <div className="chips">{frames.map((name,i)=><button key={name} aria-pressed={frame===i} onClick={()=>select(i)}><FiSearch/>{name}</button>)}</div>
+  </div>
+}
 
-const filterOptions = ['All', 'GenAI & LLM', 'ML & vision', 'Full-stack'];
+function Code(){
+  const [language,select]=useState(0)
+  return <div className="preview code">
+    <small>Sample code search</small>
+    <div className="chips">{['Tanglish','Hinglish'].map((lang,i)=><button key={lang} aria-pressed={language===i} onClick={()=>select(i)}>{lang}</button>)}</div>
+    <code># {language?'token check karo':'token check pannu'}<br/>def verify(token):<br/>&nbsp; return token in sessions</code>
+    <div>Where is the token checked?</div>
+    <b>↳ verify() · auth.py, lines 2–3</b>
+  </div>
+}
 
-export default function Projects() {
-  const [filter, setFilter] = useState('All');
+function Chart(){
+  return <div className="preview chart">
+    <small>Validation accuracy</small>
+    {['Original labels','After CLIP cleanup'].map((label,i)=>
+      <div key={label}>{label} <b>{i?'89.17':'48'}%</b><div style={{width:i?'89.17%':'48%'}}/></div>)}
+  </div>
+}
 
-  const visibleProjects = projects.filter(
-    (p) => filter === 'All' || categoryMap[p.title] === filter
-  );
+const featured = [
+  [projects[0],<Film/>,'Search video by describing a scene.','Adaptive sampling → SigLIP-2 embeddings → PostgreSQL HNSW index → ranked moments'],
+  [projects[1],<Code/>,'Ask a question and trace the answer to a file, line or commit.','Code chunks and Git history → English comment normalization → ChromaDB retrieval → cited answer'],
+  [projects[5],<Chart/>,'Cleaning mislabeled training data raised validation accuracy by 41.17 percentage points.','CLIP label review → ResNet50 classification → screenshot alerts above 70% confidence']
+]
 
-  return (
-    <section id="projects">
-      <h2>Projects</h2>
-      <div className="filters">
-        {filterOptions.map((opt) => (
-          <button
-            key={opt}
-            type="button"
-            aria-pressed={filter === opt}
-            onClick={() => setFilter(opt)}
-          >
-            {opt}
-          </button>
-        ))}
-      </div>
+function Description({project:p,summary,flow}){
+  return <div>
+    <small>{p.subtitle}</small>
+    <h3>{p.title}</h3>
+    <p>{summary || p.description}</p>
+    <div className="tags">{p.tech.map(t=><span key={t}>{t}</span>)}</div>
+    {flow && <details><summary>How it works</summary><p>{p.description}</p><p>{flow}</p></details>}
+    <a className="repo" href={p.github} target="_blank" rel="noreferrer"><FiGithub/> View repository ↗</a>
+    <time>{p.period}</time>
+  </div>
+}
 
-      <div>
-        {visibleProjects.map((p, i) => (
-          <details key={p.id} open={i === 0}>
-            <summary>
-              <strong>{p.title}</strong>
-              <span>{p.period}</span>
-              <em>{p.subtitle}</em>
-            </summary>
-            <div className="body">
-              <p>{p.description}</p>
-              {p.title === 'VideoCtrl-F' && (
-                <div className="diagram">
-                  <svg
-                    viewBox="0 0 640 150"
-                    role="img"
-                    aria-label="VideoCtrl-F pipeline: video frames are sampled, embedded with SigLIP-2, stored in a PostgreSQL HNSW index, and a text query is embedded into the same space to return ranked moments"
-                  >
-                    <defs>
-                      <marker
-                        id="ar"
-                        viewBox="0 0 8 8"
-                        refX="7"
-                        refY="4"
-                        markerWidth="7"
-                        markerHeight="7"
-                        orient="auto"
-                      >
-                        <path d="M0 0L8 4L0 8z" fill="var(--acc)" />
-                      </marker>
-                    </defs>
-                    <g
-                      fontFamily="IBM Plex Sans,sans-serif"
-                      fontSize="13"
-                      fill="var(--fg)"
-                      textAnchor="middle"
-                    >
-                      <g stroke="var(--line)" fill="var(--card)">
-                        <rect x="2" y="14" width="136" height="46" rx="8" />
-                        <rect x="170" y="14" width="136" height="46" rx="8" />
-                        <rect x="338" y="14" width="136" height="46" rx="8" />
-                        <rect x="502" y="14" width="136" height="46" rx="8" />
-                      </g>
-                      <g stroke="var(--acc)" strokeWidth="1.6" markerEnd="url(#ar)">
-                        <path d="M138 37H168" />
-                        <path d="M306 37H336" />
-                        <path d="M474 37H500" />
-                        <path d="M238 100V62" fill="none" />
-                        <path d="M300 116H406V62" fill="none" />
-                      </g>
-                      <text x="70" y="42" stroke="none">Adaptive sampling</text>
-                      <text x="238" y="42">SigLIP-2 embeddings</text>
-                      <text x="406" y="42">Postgres + HNSW</text>
-                      <text x="570" y="42">Ranked moments</text>
-                      <rect x="150" y="100" width="150" height="32" rx="16" fill="var(--hi)" />
-                      <text x="225" y="121">“red door opening”</text>
-                      <text x="320" y="146" fill="var(--mut)" fontSize="12">
-                        Frames and queries share one embedding space
-                      </text>
-                    </g>
-                  </svg>
-                </div>
-              )}
-              <div className="tags">
-                {p.tech.map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
-              </div>
-              {p.github && (
-                <a
-                  className="gh"
-                  href={p.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${p.title} on GitHub`}
-                  title="View on GitHub"
-                >
-                  <FiGithub />
-                </a>
-              )}
-            </div>
-          </details>
-        ))}
-      </div>
-    </section>
-  );
+export default function Projects({more=false}){
+  if(more) return <section><h2>More projects</h2><div className="grid">
+    {projects.slice(2,5).map(p=><article key={p.id} id={p.id}><Description project={p}/></article>)}
+  </div></section>
+  return <section id="projects">
+    <small>Selected work</small><h2>Featured projects</h2>
+    {featured.map(([p,preview,summary,flow])=><article className="feature" key={p.id} id={p.id}>
+      {preview}<Description project={p} summary={summary} flow={flow}/>
+    </article>)}
+  </section>
 }

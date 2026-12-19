@@ -1,4 +1,26 @@
-/* Main app container if needed */
-main {
-  width: 100%;
+#search {margin:36px auto;box-shadow:0 10px 38px #24336008}
+.field {display:flex;align-items:center;gap:14px;font-size:1.15rem}
+.field svg {color:var(--acc);font-size:1.5rem}
+.field input {flex:1;min-width:0}
+.field input::placeholder {color:var(--mut)}
+.result {display:block;padding:16px 0;border-top:1px solid var(--line);margin-top:14px}
+.result div {font-size:.93rem;color:var(--mut)}
+.row {display:grid;grid-template-columns:25% 1fr;gap:12px;position:relative;padding:0 0 28px 34px;border-left:1px solid var(--line)}
+.row::before {content:'';position:absolute;top:7px;left:-6px;width:11px;height:11px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px var(--soft)}
+.row:last-child {padding-bottom:0}
+#research {background:var(--soft);padding:clamp(24px,5vw,64px);border-radius:24px}
+#research h2 {max-width:28ch;margin-bottom:22px}
+#credentials>h3 {color:var(--acc);margin-top:24px}
+#about p {font-size:1.18rem}
+#contact {border-top:1px solid var(--line);padding-top:60px;margin-bottom:0}
+#contact h2 {max-width:26ch}
+@supports (animation-timeline:view()){
+  article,.row {animation:appear linear both;animation-timeline:view();animation-range:entry 0% entry 20%}
+  @keyframes appear {from{opacity:.3;transform:translateY(16px)}}
+}
+@media(max-width:650px){
+  .row{grid-template-columns:1fr;padding-left:20px}
+  kbd{display:none}
+  .field{font-size:.9rem;gap:8px}
+  .contact a.big{font-size:6vw}
 }

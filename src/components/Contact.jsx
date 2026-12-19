@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 import { SiLeetcode, SiHackerrank } from 'react-icons/si';
 import { profile } from '../data/portfolioData';
@@ -31,7 +31,7 @@ export default function Contact() {
         </div>
       </section>
       <footer className="site-footer">
-        <div className="wrap footer-inner">
+        <div className="footer-inner">
           <span>&copy; {profile.name}</span>
           <a href="#hero" className="back-to-top">
             Back to top &uarr;

@@ -1,35 +1,16 @@
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 9;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  gap: 1.4rem;
-  height: 3.4rem;
-}
-
-.brand-name {
-  font: 700 1.05rem var(--font-heading);
-  margin-right: auto;
-}
-
-.site-header a {
-  text-decoration: none;
-  color: var(--mut);
-  font-size: 0.92rem;
-}
-
-.site-header a:hover {
-  color: var(--fg);
-}
-
-@media (max-width: 600px) {
-  .site-header a.h {
-    display: none;
-  }
+header {position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 91%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+header::after {content:'';position:absolute;inset:auto 0 -1px;height:2px;background:var(--acc);transform:scaleX(var(--progress,0));transform-origin:left}
+.top,nav {display:flex;align-items:center;gap:clamp(16px,2vw,34px)}
+.top {height:76px;font-weight:500}
+.top svg {font-size:19px}
+.brand {font:700 2rem var(--font-heading);letter-spacing:-.08em;margin-right:auto}
+.brand span,nav a[aria-current]{color:var(--acc)}
+nav {font-size:.94rem;color:var(--mut);margin-right:auto}
+.top .secondary {padding:8px 14px;font-size:.9rem}
+.menu {display:none}
+@media(max-width:940px){
+  .menu {display:block}
+  .top {height:65px}
+  nav {display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);padding:24px;border-bottom:1px solid var(--line)}
+  nav.shown {display:grid;grid-template-columns:1fr 1fr}
 }

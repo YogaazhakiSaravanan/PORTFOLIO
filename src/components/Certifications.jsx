@@ -1,42 +1,26 @@
-import React from 'react';
-import { credentials, certifications } from '../data/portfolioData';
+import {credentials,certifications,profile} from '../data/portfolioData'
 
-export default function Certifications() {
-  return (
-    <section id="credentials">
-      <h2>Education &amp; credentials</h2>
-      <div>
-        {credentials.map((cred, idx) => (
-          <div key={idx} className="row">
-            <div className="when">{cred.period}</div>
-            <div>
-              <h3>{cred.title}</h3>
-              <p>{cred.detail}</p>
-            </div>
-          </div>
-        ))}
-        <div className="row">
-          <div className="when" />
-          <div>
-            <h3>Certifications</h3>
-            <p>
-              {certifications.map((cert, idx) => (
-                <React.Fragment key={cert.title}>
-                  {cert.url ? (
-                    <a href={cert.url} target="_blank" rel="noopener noreferrer">
-                      {cert.title}
-                    </a>
-                  ) : (
-                    cert.title
-                  )}{' '}
-                  ({cert.issuer})
-                  {idx < certifications.length - 1 && <br />}
-                </React.Fragment>
-              ))}
-            </p>
-          </div>
-        </div>
-      </div>
+export default function Certifications(){
+  const chapter=credentials[2]
+  const summer=certifications.find(c=>c.issuer==='Amazon')
+  return <>
+    <section id="research">
+      <small>Research · Book chapter · {chapter.period}</small>
+      <h2>{chapter.title}</h2><p>{chapter.detail}</p>
     </section>
-  );
+    <section id="credentials">
+      <h2>Education & credentials</h2>
+      {credentials.slice(0,2).map(c=><div className="row" key={c.title}>
+        <div className="when">{c.period}</div><div><h3>{c.title}</h3><p>{c.detail}</p></div>
+      </div>)}
+      <h3><a href={summer.url}>{summer.title} ↗</a></h3>
+      <details><summary>Certifications</summary>
+        {certifications.filter(c=>c!==summer).map(c=><a className="result" href={c.url} key={c.title}>{c.title} · {c.issuer} ↗</a>)}
+      </details>
+    </section>
+    <section id="about"><small>{profile.location}</small><h2>About me</h2>
+      <p>I'm a final-year AI &amp; ML engineering student at KPR Institute of Engineering and Technology. I like working across the stack, from choosing how to represent a video frame to building the API and interface that let someone find it.</p>
+      <p>My internships have taken me from Java and Spring Boot to Python services and AI features for team messaging.</p>
+    </section>
+  </>
 }
