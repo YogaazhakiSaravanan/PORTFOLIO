@@ -41,10 +41,28 @@ function Chart(){
   </div>
 }
 
+function AcousticModels(){
+  const [spectrogram, setSpectrogram] = useState(false)
+  return <div className="preview acoustic">
+    <small>Compare detection methods</small>
+    <div className="chips">
+      <button aria-pressed={!spectrogram} onClick={()=>setSpectrogram(false)}>Isolation Forest</button>
+      <button aria-pressed={spectrogram} onClick={()=>setSpectrogram(true)}>CNN autoencoder</button>
+    </div>
+    <div aria-live="polite">
+      <h3>{spectrogram ? 'Log-Mel spectrograms' : 'MFCCs'}</h3>
+      <p>{spectrogram
+        ? 'The autoencoder reconstructs a time-frequency image of the sound. Larger reconstruction errors can indicate unusual machine noise.'
+        : 'Mel-frequency cepstral coefficients capture the shape of the sound spectrum. Isolation Forest flags unusual feature patterns.'}</p>
+    </div>
+  </div>
+}
+
 const featured = [
-  [projects[0],<Film/>,'Search video by describing a scene.','Adaptive sampling → SigLIP-2 embeddings → PostgreSQL HNSW index → ranked moments'],
-  [projects[1],<Code/>,'Ask a question and trace the answer to a file, line or commit.','Code chunks and Git history → English comment normalization → ChromaDB retrieval → cited answer'],
-  [projects[5],<Chart/>,'Cleaning mislabeled training data raised validation accuracy by 41.17 percentage points.','CLIP label review → ResNet50 classification → screenshot alerts above 70% confidence']
+  ['acousticsense-ai',<AcousticModels/>,'Upload a recording to check for unusual sounds in a fan, pump, valve or slide rail. Compare anomaly scores from two machine-specific models.','I evaluated the models using precision, recall, F1-score, ROC-AUC and confusion matrices, then deployed the dashboard on Streamlit Community Cloud.'],
+  ['videoctrl-f',<Film/>,'Search video by describing a scene.','Adaptive sampling → SigLIP-2 embeddings → PostgreSQL HNSW index → ranked moments'],
+  ['codemate',<Code/>,'Ask a question and trace the answer to a file, line or commit.','Code chunks and Git history → English comment normalization → ChromaDB retrieval → cited answer'],
+  ['hostel-anomaly',<Chart/>,'Cleaning mislabeled training data raised validation accuracy by 41.17 percentage points.','CLIP label review → ResNet50 classification → screenshot alerts above 70% confidence']
 ]
 
 function Description({project:p,summary,flow}){
@@ -55,18 +73,19 @@ function Description({project:p,summary,flow}){
     <div className="tags">{p.tech.map(t=><span key={t}>{t}</span>)}</div>
     {flow && <details><summary>How it works</summary><p>{p.description}</p><p>{flow}</p></details>}
     <a className="repo" href={p.github} target="_blank" rel="noreferrer"><FiGithub/> View repository ↗</a>
-    <time>{p.period}</time>
+    {p.demo && <a className="repo" href={p.demo} target="_blank" rel="noreferrer">Live demo ↗</a>}
+    {p.period && <time>{p.period}</time>}
   </div>
 }
 
 export default function Projects({more=false}){
   if(more) return <section><h2>More projects</h2><div className="grid">
-    {projects.slice(2,5).map(p=><article key={p.id} id={p.id}><Description project={p}/></article>)}
+    {projects.filter(p=>!featured.some(([id])=>id===p.id)).map(p=><article key={p.id} id={p.id}><Description project={p}/></article>)}
   </div></section>
   return <section id="projects">
     <small>Selected work</small><h2>Featured projects</h2>
-    {featured.map(([p,preview,summary,flow])=><article className="feature" key={p.id} id={p.id}>
-      {preview}<Description project={p} summary={summary} flow={flow}/>
+    {featured.map(([id,preview,summary,flow])=><article className="feature" key={id} id={id}>
+      {preview}<Description project={projects.find(p=>p.id===id)} summary={summary} flow={flow}/>
     </article>)}
   </section>
 }

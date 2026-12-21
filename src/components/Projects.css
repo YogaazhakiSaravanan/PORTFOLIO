@@ -21,4 +21,4 @@ time {display:inline-block}
 @media(max-width:760px){
   .feature{grid-template-columns:1fr;gap:22px}
   .preview{min-height:245px}
-}
+}.feature .acoustic h3 {font-size:1.45rem}

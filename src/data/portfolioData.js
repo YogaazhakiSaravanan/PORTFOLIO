@@ -50,6 +50,16 @@ export const experiences = [
 
 export const projects = [
   {
+    id: 'acousticsense-ai',
+    title: 'AcousticSense AI',
+    subtitle: 'Industrial machine health monitoring',
+    description:
+      'Detects acoustic anomalies in fans, pumps, valves and slide rails using machine-specific models. The Streamlit dashboard lets users upload audio, inspect waveforms, review anomaly scores and compare an Isolation Forest trained on MFCCs with a CNN autoencoder trained on log-Mel spectrograms.',
+    tech: ['Python', 'TensorFlow', 'Keras', 'Scikit-learn', 'Librosa', 'NumPy', 'Pandas', 'Streamlit'],
+    github: 'https://github.com/YogaazhakiSaravanan/acousticsense-ai',
+    demo: 'https://acousticsense-ai.streamlit.app/',
+  },
+  {
     id: 'videoctrl-f',
     title: 'VideoCtrl-F',
     period: 'Nov 2026',
